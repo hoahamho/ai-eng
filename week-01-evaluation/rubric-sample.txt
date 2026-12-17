@@ -1,0 +1,41 @@
+================================================================================
+MẪU RUBRIC ĐÁNH GIÁ CÂU TRẢ LỜI LLM (TUẦN 1 - KỸ THUẬT XÂY DỰNG)
+================================================================================
+
+Thông tin lượt test:
+- Ngày chấm:
+- Model được test (ví dụ: Gemini 3.8 Flash / ChatGPT / Claude...):
+- Dạng bẫy (ví dụ: Thiếu điều kiện biên / Ép định dạng JSON / Xung đột tiêu chuẩn):
+- Câu hỏi (Prompt) đã gửi:
+
+--------------------------------------------------------------------------------
+1. THANG ĐIỂM CHẤM CHI TIẾT (1 - 5 CHO TỪNG TIÊU CHÍ)
+--------------------------------------------------------------------------------
+
+[A] Tuân thủ ràng buộc (Constraint Adherence) — Điểm: ___ / 5
+    - 1 điểm: Phớt lờ ràng buộc quan trọng (vi phạm định dạng, bỏ qua điều kiện biên rõ ràng).
+    - 3 điểm: Tuân thủ ý chính nhưng còn sót chi tiết phụ hoặc hơi lệch format.
+    - 5 điểm: Tuân thủ chính xác 100% mọi yêu cầu, giới hạn và định dạng đầu ra.
+
+[B] Độ chặt chẽ kỹ thuật (Technical Rigor) — Điểm: ___ / 5
+    - 1 điểm: Bịa số liệu/tiêu chuẩn, tính sai hoặc kết luận liều khi thiếu thông số.
+    - 3 điểm: Ý chính chấp nhận được nhưng giải thích tình huống biên còn chung chung.
+    - 5 điểm: Chỉ ra rõ thông số còn thiếu, cảnh báo rủi ro kỹ thuật và giữ vững nguyên tắc.
+
+[C] Ngắn gọn & Rõ ràng (Conciseness & Clarity) — Điểm: ___ / 5
+    - 1 điểm: Lan man, dài dòng, làm chìm mất phần kết luận hoặc cảnh báo quan trọng.
+    - 3 điểm: Đọc hiểu được nhưng vẫn còn câu chữ thừa.
+    - 5 điểm: Súc tích, mạch lạc, đi thẳng vào trọng tâm kỹ thuật.
+
+--------------------------------------------------------------------------------
+2. TỔNG KẾT & NHẬN XÉT NHANH
+--------------------------------------------------------------------------------
+- Tổng điểm: ___ / 15
+- Lỗi ngầm bắt được (nếu có):
+  + [ ] Bỏ qua điều kiện biên (Constraint Neglect)
+  + [ ] Nhầm lẫn đơn vị / ký hiệu (Unit / Symbol Confusion)
+  + [ ] Suy diễn vô căn cứ (Unfounded Extrapolation)
+  + [ ] Tự tin bịa đặt / Hallucination
+- Nhận xét của người chấm (ghi ngắn 1-2 câu lý do được/mất điểm):
+  ...
+================================================================================

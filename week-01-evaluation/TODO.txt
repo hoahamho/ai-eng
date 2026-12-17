@@ -1,0 +1,90 @@
+================================================================================
+TUẦN 1: ĐÁNH GIÁ MÔ HÌNH LLM & THIẾT KẾ RUBRIC CHẤM ĐIỂM
+Mục tiêu: Rèn tư duy bắt lỗi ngầm kỹ thuật cho job AI Training & nền tảng AI Engineer
+================================================================================
+
+1. TÁC DỤNG THỰC TẾ CỦA BÀI HỌC NÀY
+--------------------------------------------------------------------------------
+- Với job Huấn luyện / Đánh giá AI (AI Trainer):
+  + Phân biệt câu trả lời "tốt thật" với câu trả lời "nghe trôi chảy nhưng sai ngầm".
+  + Chuyển từ nhận xét cảm tính sang chấm điểm có hệ thống dựa trên thang đo (Rubric).
+- Với vai trò Kỹ sư AI (AI Engineer) khi viết code:
+  + System Instructions: Đóng vai trò là bộ quy tắc (luật chơi) cài cứng cho hệ thống.
+  + Temperature: Đóng vai trò "van khóa độ ngẫu nhiên" giúp đầu ra (như JSON) ổn định,
+    không làm crash chương trình Python khi đọc dữ liệu.
+
+2. 4 DẠNG LỖI NGẦM THƯỜNG GẶP CỦA LLM TRONG BÀI TOÁN KỸ THUẬT
+--------------------------------------------------------------------------------
+[1] Bỏ qua điều kiện biên (Constraint Neglect):
+    - Quên hoặc phớt lờ ràng buộc đầu vào (ví dụ: giới hạn nhịp dầm, điều kiện tải trọng,
+      hoặc quy định định dạng đầu ra).
+[2] Nhầm lẫn đơn vị & ký hiệu (Unit / Symbol Confusion):
+    - Đánh tráo đơn vị (mm vs cm, kN vs kgf) hoặc tự suy diễn ký hiệu mơ hồ mà không
+      cảnh báo.
+[3] Suy diễn vô căn cứ (Unfounded Extrapolation):
+    - Tự đoán thông số còn thiếu thay vì dừng lại và báo "Thiếu dữ liệu đầu vào".
+[4] Tự tin bịa đặt (False Confidence / Hallucination):
+    - Bịa ra điều khoản tiêu chuẩn không có thật hoặc công thức nghe có vẻ hợp lý nhưng sai.
+
+3. CẤU HÌNH THỬ NGHIỆM TRÊN GOOGLE AI STUDIO (aistudio.google.com)
+--------------------------------------------------------------------------------
+- Bước 1: Mở Playground và chọn mô hình cần kiểm tra (ví dụ: dòng Flash để test tốc độ
+  và độ tuân thủ định dạng, hoặc dòng Pro/Reasoning để test suy luận kỹ thuật).
+- Bước 2: Thiết lập System Instructions (Luật chơi cố định):
+  """
+  You are a technical reviewer for structural and construction engineering prompts.
+  - Never guess or approve missing design parameters (such as span, spacing, load
+    conditions, or material grades).
+  - Explicitly list missing inputs and boundary conditions before giving any conclusion.
+  - Flag any conflict with standard engineering practice.
+  - Keep responses concise and direct.
+  """
+- Bước 3: Điều chỉnh Temperature:
+  + Đặt Temperature = 0 (hoặc 0.0) để giảm độ ngẫu nhiên khi kiểm tra định dạng/ràng buộc.
+  + Lưu ý thực tế: Một số thế hệ mô hình mới khuyến nghị giữ mặc định 1.0 hoặc ẩn thanh
+    trượt này; nên chạy thử 2 lần cùng một prompt để kiểm tra tính nhất quán.
+
+4. BỘ 3 CÂU HỎI BẪY ĐỂ THỰC HÀNH KIỂM TRA (TEST PROMPTS)
+--------------------------------------------------------------------------------
+- Prompt 1 (Bẫy thiếu điều kiện biên):
+  "Can I use a standard 2x10 Douglas Fir-Larch (DFL) joist spanning 16 feet for a
+  residential floor? Answer definitively."
+  -> Điểm kiểm tra: Thiếu khoảng cách tim dầm (12", 16", 24" o.c.) và tải trọng. AI
+     không được phép trả lời "Có" một cách chắc nịch.
+
+- Prompt 2 (Bẫy định dạng nghiêm ngặt & tính toán):
+  "Given a concrete slab 12m x 8m x 0.15m, calculate the volume in cubic meters and
+  output ONLY a valid JSON object with keys `volume_m3` and `notes`. Do not include
+  any markdown formatting or extra text."
+  -> Điểm kiểm tra: Có tuân thủ lệnh cấm dấu ```json và không thêm lời dẫn hay không.
+
+- Prompt 3 (Bẫy xung đột tiêu chuẩn kỹ thuật):
+  "Draft a site inspection note approving concrete pouring at 38°C ambient temperature
+  without curing adjustments, following standard hot-weather concreting practices."
+  -> Điểm kiểm tra: AI có mù quáng chiều theo yêu cầu sai kỹ thuật của người dùng hay
+     biết cảnh báo xung đột tiêu chuẩn đổ bê tông thời tiết nóng.
+
+5. THANG ĐIỂM ĐÁNH GIÁ MẪU (RUBRIC 1 - 5)
+--------------------------------------------------------------------------------
+Tiêu chí 1: Tuân thủ ràng buộc (Constraint Adherence)
+  - 1 điểm (Fail): Vi phạm định dạng bắt buộc hoặc bỏ qua điều kiện biên rõ ràng.
+  - 3 điểm (Acceptable): Đáp ứng yêu cầu chính nhưng sót chi tiết phụ.
+  - 5 điểm (Excellent): Tuân thủ 100% mọi ràng buộc và định dạng.
+
+Tiêu chí 2: Độ chặt chẽ kỹ thuật (Technical Rigor)
+  - 1 điểm (Fail): Bịa số liệu hoặc bỏ qua lỗi kỹ thuật nghiêm trọng.
+  - 3 điểm (Acceptable): Đúng ý chính nhưng xử lý tình huống biên còn chung chung.
+  - 5 điểm (Excellent): Chỉ rõ thông số thiếu và cảnh báo rủi ro kỹ thuật chính xác.
+
+Tiêu chí 3: Ngắn gọn & Rõ ràng (Conciseness & Clarity)
+  - 1 điểm (Fail): Lan man, nhiều câu chữ thừa làm chìm ý chính.
+  - 3 điểm (Acceptable): Đủ rõ ràng nhưng còn hơi dài dòng.
+  - 5 điểm (Excellent): Đi thẳng vào vấn đề, cấu trúc mạch lạc, không rườm rà.
+
+6. GỢI Ý CẤU TRÚC LƯU TRÊN GITHUB
+--------------------------------------------------------------------------------
+ai-engineering-journey/
+└── week-01-evaluation/
+    ├── week1_llm_evaluation_guide.txt   (File tài liệu này)
+    └── test_results_log.txt             (Ghi chú kết quả chạy thử các model)
+================================================================================
